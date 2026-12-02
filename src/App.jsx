@@ -18,6 +18,12 @@ export default function App() {
         <Link to='/'>Home</Link>
         <Link to='/predict'>Placement Predictor</Link>
         {user && user.role === 'admin' && <Link to='/create'>Create Event</Link>}
+
+        <div className='nav-welcome' aria-label='Arsh Grover welcomes you'>
+          <span className='nav-welcome-dot' />
+          <span className='nav-welcome-text'>Arsh Grover welcomes you</span>
+        </div>
+
         <span className='spacer' />
         {user ? (
           <>
@@ -50,4 +56,3 @@ export default function App() {
     </>
   );
 }
-

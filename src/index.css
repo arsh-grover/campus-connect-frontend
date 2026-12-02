@@ -39,3 +39,88 @@ body { margin: 0; font-family: Arial, sans-serif; background: #f4f6f8; color: #1
 .result { margin-top: 16px; max-width: 420px; }
 .bar { background: #e5e7eb; border-radius: 8px; height: 14px; overflow: hidden; }
 .bar-fill { background: #2563eb; height: 100%; }
+/* Centered Animated Navbar Greeting */
+.nav {
+  position: relative;
+}
+
+.nav-welcome {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.32rem 0.95rem;
+  border-radius: 9999px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
+  pointer-events: none;
+  white-space: nowrap;
+  animation: navWelcomeEntrance 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.nav-welcome-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #2563eb;
+  animation: navPulseDot 2s ease-in-out infinite;
+}
+
+.nav-welcome-text {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  background: linear-gradient(90deg, #1e40af 0%, #2563eb 45%, #38bdf8 50%, #2563eb 55%, #1e40af 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: navTextShimmer 4s linear infinite;
+}
+
+@keyframes navWelcomeEntrance {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -65%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@keyframes navTextShimmer {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+@keyframes navPulseDot {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45);
+  }
+  50% {
+    transform: scale(1.18);
+    box-shadow: 0 0 0 5px rgba(37, 99, 235, 0);
+  }
+}
+
+@media (max-width: 900px) {
+  .nav-welcome {
+    position: static;
+    transform: none;
+    order: 99;
+    flex-basis: 100%;
+    justify-content: center;
+    margin-top: 0.4rem;
+    animation: none;
+  }
+}
